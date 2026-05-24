@@ -193,9 +193,27 @@ function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
       </div>
 
       {/* Active Materials */}
-      <div className="materias-list">
-        {activeMaterials.map(material => renderMaterialCard(material))}
-      </div>
+      {activeMaterials.length > 0 ? (
+        <div className="materias-list">
+          {activeMaterials.map(material => renderMaterialCard(material))}
+        </div>
+      ) : (
+        <div className="empty-materias">
+          <div className="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8B7EC8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <line x1="8" y1="7" x2="16" y2="7" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+          <h3>No tienes materias</h3>
+          <p>Crea tu primera materia para empezar a organizar tus tareas</p>
+          <Link to="/nueva-materia" className="empty-cta">
+            + CREAR MATERIA
+          </Link>
+        </div>
+      )}
 
       {/* Archived Materials */}
       {archivedMaterials.length > 0 && (

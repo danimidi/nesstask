@@ -405,6 +405,52 @@
   background-color: rgba(255, 112, 67, 0.15);
 }
 
+/* Empty State */
+.empty-materias {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.empty-icon {
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.empty-materias h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #F0EDFF;
+  margin: 0 0 8px 0;
+}
+
+.empty-materias p {
+  font-size: 14px;
+  color: #8B7EC8;
+  margin: 0 0 24px 0;
+  max-width: 280px;
+}
+
+.empty-cta {
+  padding: 12px 24px;
+  background-color: #7F5AF0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.empty-cta:hover {
+  background-color: #6B4CDF;
+}
+
 /* Archived Section */
 .archived-section {
   text-align: center;
