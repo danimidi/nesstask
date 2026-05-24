@@ -12,34 +12,28 @@ function Sidebar({ materials }) {
 
       {/* Navigation Menu */}
       <nav className="sidebar-nav">
-        <div className="nav-section">
-          <h3 className="nav-section-title">GENERAL</h3>
-          <Link to="/" className="nav-link">
-            Inicio
-          </Link>
-        </div>
+        <Link to="/" className="nav-link">
+          Inicio
+        </Link>
 
-        {/* Materials Menu */}
-        <div className="nav-section">
-          <h3 className="nav-section-title">MATERIAS</h3>
-          <Link to="/materias" className="nav-link">
-            Mis Materias
-          </Link>
-          <div className="materials-list">
-            {materials && materials.filter(m => !m.archived).map(mat => (
-              <Link 
-                key={mat.id} 
-                to={`/materia/${mat.id}`}
-                className="material-link"
-                style={{
-                  '--material-color': mat.color || '#7F5AF0'
-                }}
-              >
-                <span className="material-dot"></span>
-                {mat.name}
-              </Link>
-            ))}
-          </div>
+        <Link to="/materias" className="nav-link">
+          Mis Materias
+        </Link>
+
+        <div className="materials-list">
+          {materials && materials.filter(m => !m.archived).map(mat => (
+            <Link 
+              key={mat.id} 
+              to={`/materia/${mat.id}`}
+              className="material-link"
+              style={{
+                '--material-color': mat.color || '#7F5AF0'
+              }}
+            >
+              <span className="material-dot"></span>
+              {mat.name}
+            </Link>
+          ))}
         </div>
       </nav>
 
