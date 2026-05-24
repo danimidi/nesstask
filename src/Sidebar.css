@@ -114,13 +114,4 @@
   color: #A78BFA;
 }
 
-/* Mobile styles */
-@media (max-width: 1024px) {
-  .mobile-sidebar .close-btn {
-    display: flex;
-  }
 
-  .sidebar {
-    padding-top: 64px;
-  }
-}

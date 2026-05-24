@@ -6,25 +6,20 @@ import BottomNav from './BottomNav'
 import './Layout.css'
 
 function Layout({ children, userSettings, materials }) {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 1024)
   const location = useLocation()
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen)
 
   return (
-    <div className="layout">
-      {/* Desktop Sidebar */}
-      <div className="desktop-sidebar">
-        <Sidebar materials={materials} />
-      </div>
-
-      {/* Overlay for mobile sidebar */}
+    <div className={`layout ${sidebarOpen ? 'sidebar-open' : ''}`}>
+      {/* Overlay (mobile only) */}
       {sidebarOpen && (
         <div className="sidebar-overlay" onClick={toggleSidebar}></div>
       )}
 
-      {/* Mobile Sidebar */}
-      <div className={`mobile-sidebar ${sidebarOpen ? 'open' : ''}`}>
+      {/* Sidebar */}
+      <div className={`sidebar-panel ${sidebarOpen ? 'open' : ''}`}>
         <button className="close-btn" onClick={toggleSidebar}>
           <X size={24} />
         </button>
@@ -33,7 +28,7 @@ function Layout({ children, userSettings, materials }) {
 
       {/* Main Content */}
       <div className="main-container">
-        {/* Header Mobile */}
+        {/* Header */}
         <div className="header-mobile">
           <button className="menu-btn" onClick={toggleSidebar}>
             <Menu size={24} />
