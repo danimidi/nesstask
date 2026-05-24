@@ -47,7 +47,7 @@ function MateriaDetail({ materials, tasks, onToggleTask }) {
       {/* Pending count */}
       <div className="detail-summary">
         <div className="pending-badge">
-          <span className="pending-count">{material.pending}</span>
+          <span className="pending-count">{materialTasks.filter(t => t.status === 'pending').length}</span>
           <span className="pending-text">pendientes</span>
         </div>
         <span className="total-text">{materialTasks.length} tareas en total</span>

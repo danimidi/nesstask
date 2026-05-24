@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import './NuevaTarea.css'
 
-function NuevaTarea({ setTasks, materials, setMaterials }) {
+function NuevaTarea({ setTasks, materials }) {
   const navigate = useNavigate()
   const location = useLocation()
   const preselectedMaterial = location.state?.selectedMaterial || ''
@@ -22,13 +22,6 @@ function NuevaTarea({ setTasks, materials, setMaterials }) {
         status: 'pending'
       }
       setTasks(prev => [...prev, newTask])
-      setMaterials(prev =>
-        prev.map(mat =>
-          mat.name === selectedMaterial
-            ? { ...mat, pending: mat.pending + 1 }
-            : mat
-        )
-      )
       navigate('/')
     }
   }

@@ -60,7 +60,7 @@ function Materias({ materials, tasks, onToggleTask }) {
               {/* Card Content */}
               <div className="materia-content">
                 <div className="pending-badge">
-                  <span className="pending-count">{material.pending}</span>
+                  <span className="pending-count">{materialTasks.filter(t => t.status === 'pending').length}</span>
                   <span className="pending-text">pendientes</span>
                 </div>
               </div>

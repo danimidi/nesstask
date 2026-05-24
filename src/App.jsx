@@ -27,32 +27,20 @@ function App() {
   ])
 
   const [materials, setMaterials] = useState([
-    { id: 1, name: 'Cálculo', pending: 3, color: '#7F5AF0' },
-    { id: 2, name: 'Inglés', pending: 3, color: '#2CB67D' },
-    { id: 3, name: 'Física', pending: 3, color: '#FACC15' },
-    { id: 4, name: 'Diseño web', pending: 2, color: '#FF7043' }
+    { id: 1, name: 'Cálculo', color: '#7F5AF0' },
+    { id: 2, name: 'Inglés', color: '#2CB67D' },
+    { id: 3, name: 'Física', color: '#FACC15' },
+    { id: 4, name: 'Diseño web', color: '#FF7043' }
   ])
 
   const toggleTaskStatus = (taskId) => {
-    setTasks(prev => {
-      const taskToToggle = prev.find(t => t.id === taskId)
-      if (taskToToggle) {
-        const newStatus = taskToToggle.status === 'completed' ? 'pending' : 'completed'
-        const delta = newStatus === 'pending' ? 1 : -1
-        setMaterials(prevMaterials =>
-          prevMaterials.map(mat =>
-            taskToToggle.subjects.includes(mat.name)
-              ? { ...mat, pending: Math.max(0, mat.pending + delta) }
-              : mat
-          )
-        )
-      }
-      return prev.map(task =>
+    setTasks(prev =>
+      prev.map(task =>
         task.id === taskId
           ? { ...task, status: task.status === 'completed' ? 'pending' : 'completed' }
           : task
       )
-    })
+    )
   }
 
   return (
@@ -62,7 +50,7 @@ function App() {
         <Route path="/materias" element={<Materias materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} />} />
         <Route path="/materia/:id" element={<MateriaDetail materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} />} />
         <Route path="/nueva-materia" element={<NuevaMateria setMaterials={setMaterials} />} />
-        <Route path="/nueva-tarea" element={<NuevaTarea setTasks={setTasks} materials={materials} setMaterials={setMaterials} />} />
+        <Route path="/nueva-tarea" element={<NuevaTarea setTasks={setTasks} materials={materials} />} />
         <Route path="/perfil" element={<Perfil userSettings={userSettings} setUserSettings={setUserSettings} />} />
       </Routes>
     </Layout>
