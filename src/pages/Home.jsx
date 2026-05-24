@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { formatDueDate, getDateClass, getDatePrefix, isUrgent } from '../utils/dateHelpers'
+import { formatDueDate, getDateClass, getDatePrefix, isUrgent, todayStr } from '../utils/dateHelpers'
 import './Home.css'
 
 function Home({ tasks, userSettings, onToggleTask }) {
@@ -8,8 +8,23 @@ function Home({ tasks, userSettings, onToggleTask }) {
   const totalTasks = tasks.length
   const progress = totalTasks > 0 ? Math.round((completedTasks.length / totalTasks) * 100) : 0
 
-  const urgentTasks = pendingTasks.filter(t => isUrgent(t.dueDate))
-  const soonTasks = pendingTasks.filter(t => !isUrgent(t.dueDate))
+  const now = new Date()
+  now.setHours(0, 0, 0, 0)
+  const tomorrow = new Date(now)
+  tomorrow.setDate(tomorrow.getDate() + 1)
+
+  const isPronto = (dateStr) => {
+    if (!dateStr) return false
+    const due = new Date(dateStr + 'T00:00:00')
+    return due <= tomorrow || isUrgent(dateStr)
+  }
+
+  const prontoTasks = pendingTasks
+    .filter(t => isPronto(t.dueDate))
+    .sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate))
+  const laterTasks = pendingTasks
+    .filter(t => !isPronto(t.dueDate))
+    .sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate))
 
   return (
     <div className="home">
@@ -32,7 +47,7 @@ function Home({ tasks, userSettings, onToggleTask }) {
         </div>
         <div className="summary-row">
           <div className="summary-card small urgent">
-            <h3>{urgentTasks.length}</h3>
+            <h3>{prontoTasks.length}</h3>
             <p>Vencen pronto</p>
           </div>
           <div className="summary-card small success">
@@ -54,14 +69,14 @@ function Home({ tasks, userSettings, onToggleTask }) {
       </div>
 
       {/* Urgent Tasks Section */}
-      {urgentTasks.length > 0 && (
+      {prontoTasks.length > 0 && (
         <div className="tasks-section">
           <div className="section-header urgent">
             <h3>VENCEN PRONTO</h3>
             <Link to="/materias">Ver todas</Link>
           </div>
           <div className="tasks-list">
-            {urgentTasks.map(task => (
+            {prontoTasks.map(task => (
               <div key={task.id} className="task-item">
                 <div className="task-radio">
                   <input
@@ -94,13 +109,13 @@ function Home({ tasks, userSettings, onToggleTask }) {
       )}
 
       {/* Soon Tasks Section */}
-      {soonTasks.length > 0 && (
+      {laterTasks.length > 0 && (
         <div className="tasks-section">
           <div className="section-header">
             <h3>PRÓXIMOS</h3>
           </div>
           <div className="tasks-list">
-            {soonTasks.map(task => (
+            {laterTasks.map(task => (
               <div key={task.id} className="task-item">
                 <div className="task-radio">
                   <input
