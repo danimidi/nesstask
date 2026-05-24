@@ -15,7 +15,7 @@ function Layout({ children, userSettings, materials }) {
     <div className="layout">
       {/* Desktop Sidebar */}
       <div className="desktop-sidebar">
-        <Sidebar materials={materials} userSettings={userSettings} />
+        <Sidebar materials={materials} />
       </div>
 
       {/* Overlay for mobile sidebar */}
@@ -28,7 +28,7 @@ function Layout({ children, userSettings, materials }) {
         <button className="close-btn" onClick={toggleSidebar}>
           <X size={24} />
         </button>
-        <Sidebar materials={materials} userSettings={userSettings} />
+        <Sidebar materials={materials} />
       </div>
 
       {/* Main Content */}
@@ -43,7 +43,7 @@ function Layout({ children, userSettings, materials }) {
           </div>
           <div className="header-user">
             <Link to="/perfil" className="user-avatar">
-              {userSettings.userCode}
+              {userSettings.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
             </Link>
           </div>
         </div>

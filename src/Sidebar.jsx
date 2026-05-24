@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
+import { Plus } from 'lucide-react'
 import './Sidebar.css'
 
-function Sidebar({ materials, userSettings }) {
+function Sidebar({ materials }) {
   return (
     <aside className="sidebar">
       {/* Logo */}
@@ -42,13 +43,12 @@ function Sidebar({ materials, userSettings }) {
         </div>
       </nav>
 
-      {/* User Profile Section */}
-      <div className="sidebar-user">
-        <div className="user-avatar">{userSettings?.userCode || 'CD'}</div>
-        <div className="user-info">
-          <p className="user-name">{userSettings?.name || 'Camila Diaz'}</p>
-          <p className="user-university">{userSettings?.university || 'IBERO'}</p>
-        </div>
+      {/* Quick Actions */}
+      <div className="sidebar-footer">
+        <Link to="/nueva-tarea" className="sidebar-footer-link">
+          <Plus size={18} />
+          Nueva Tarea
+        </Link>
       </div>
     </aside>
   )

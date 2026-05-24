@@ -15,8 +15,7 @@ function App() {
     name: 'Camila',
     university: 'IBERO',
     email: 'camila.diaz@ibero.edu',
-    career: 'Ingeniería en Ciencia de Datos',
-    userCode: 'CD'
+    career: 'Ingeniería en Ciencia de Datos'
   })
 
   const [tasks, setTasks] = useState([

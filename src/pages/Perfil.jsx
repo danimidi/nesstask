@@ -36,7 +36,7 @@ function Perfil({ userSettings, setUserSettings }) {
 
       <div className="perfil-content">
         <div className="profile-avatar-section">
-          <div className="profile-avatar">{userSettings.userCode}</div>
+          <div className="profile-avatar">{userSettings.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}</div>
         </div>
 
         {isEditing ? (
