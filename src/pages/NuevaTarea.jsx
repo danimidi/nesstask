@@ -1,12 +1,14 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import './NuevaTarea.css'
 
 function NuevaTarea({ setTasks, materials, setMaterials }) {
   const navigate = useNavigate()
+  const location = useLocation()
+  const preselectedMaterial = location.state?.selectedMaterial || ''
   const [title, setTitle] = useState('')
-  const [selectedMaterial, setSelectedMaterial] = useState('')
+  const [selectedMaterial, setSelectedMaterial] = useState(preselectedMaterial)
   const [dueDate, setDueDate] = useState('Hoy')
 
   const handleSubmit = (e) => {

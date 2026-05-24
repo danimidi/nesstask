@@ -1,0 +1,249 @@
+/* Materia Detail Page */
+.materia-detail {
+  padding: 24px 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .materia-detail {
+    padding: 32px;
+  }
+}
+
+/* Header */
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 16px;
+}
+
+.detail-header h2 {
+  flex: 1;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+  color: #F0EDFF;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #F0EDFF;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+  color: #7F5AF0;
+}
+
+.new-task-icon {
+  color: #F0EDFF;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.new-task-icon:hover {
+  color: #7F5AF0;
+}
+
+/* Summary */
+.detail-summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #3A2D5A;
+}
+
+.pending-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.pending-count {
+  font-size: 32px;
+  font-weight: 700;
+  color: #7F5AF0;
+  line-height: 1;
+}
+
+.pending-text {
+  font-size: 12px;
+  color: #8B7EC8;
+}
+
+.total-text {
+  font-size: 13px;
+  color: #8B7EC8;
+}
+
+/* Tasks Section */
+.detail-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tasks-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #8B7EC8;
+  margin: 0 0 8px 0;
+}
+
+.tasks-list-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Task Item */
+.task-item-detail {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background-color: #271E40;
+  border: 1px solid #3A2D5A;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  align-items: flex-start;
+}
+
+.task-item-detail:hover {
+  border-color: #7F5AF0;
+  background-color: rgba(127, 90, 240, 0.05);
+}
+
+.task-item-detail.completed {
+  border-color: rgba(44, 182, 125, 0.3);
+  background-color: rgba(44, 182, 125, 0.05);
+}
+
+/* Checkbox */
+.task-checkbox-detail {
+  position: relative;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-checkbox-detail input {
+  position: absolute;
+  opacity: 0;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.task-checkbox-detail label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #3A2D5A;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.task-checkbox-detail input:checked + label {
+  background-color: #2CB67D;
+  border-color: #2CB67D;
+}
+
+.task-checkbox-detail input:checked + label::after {
+  content: '✓';
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Task Info */
+.task-info-detail {
+  flex: 1;
+}
+
+.task-title-detail {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #F0EDFF;
+}
+
+.task-title-detail.done {
+  text-decoration: line-through;
+  color: #8B7EC8;
+}
+
+.task-meta-detail {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.status-badge-detail {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  background-color: #7F5AF022;
+  color: #7F5AF0;
+}
+
+.status-badge-detail.completed {
+  background-color: #2CB67D22;
+  color: #2CB67D;
+}
+
+.task-date-detail {
+  font-size: 12px;
+  color: #8B7EC8;
+}
+
+/* Empty State */
+.detail-empty {
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.detail-empty p {
+  font-size: 14px;
+  color: #8B7EC8;
+  margin: 0;
+}
+
+.back-link,
+.create-task-link {
+  color: #7F5AF0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.back-link:hover,
+.create-task-link:hover {
+  color: #A78BFA;
+}

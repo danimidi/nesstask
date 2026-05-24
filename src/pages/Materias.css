@@ -178,11 +178,26 @@
 .materia-footer {
   padding: 12px 16px;
   border-top: 1px solid #3A2D5A;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .task-status {
   font-size: 12px;
   color: #8B7EC8;
+}
+
+.view-detail-link {
+  font-size: 12px;
+  color: #7F5AF0;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.view-detail-link:hover {
+  color: #A78BFA;
 }
 
 /* Expandable Section */

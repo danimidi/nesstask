@@ -5,6 +5,7 @@ import './App.css'
 import Layout from './Layout'
 import Home from './pages/Home'
 import Materias from './pages/Materias'
+import MateriaDetail from './pages/MateriaDetail'
 import NuevaMateria from './pages/NuevaMateria'
 import NuevaTarea from './pages/NuevaTarea'
 import Perfil from './pages/Perfil'
@@ -59,6 +60,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home tasks={tasks} userSettings={userSettings} onToggleTask={toggleTaskStatus} />} />
         <Route path="/materias" element={<Materias materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} />} />
+        <Route path="/materia/:id" element={<MateriaDetail materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} />} />
         <Route path="/nueva-materia" element={<NuevaMateria setMaterials={setMaterials} />} />
         <Route path="/nueva-tarea" element={<NuevaTarea setTasks={setTasks} materials={materials} setMaterials={setMaterials} />} />
         <Route path="/perfil" element={<Perfil userSettings={userSettings} setUserSettings={setUserSettings} />} />

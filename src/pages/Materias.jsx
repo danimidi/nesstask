@@ -107,6 +107,9 @@ function Materias({ materials, tasks, onToggleTask }) {
               {/* Footer */}
               <div className="materia-footer">
                 <span className="task-status">{materialTasks.length} tareas</span>
+                <Link to={`/materia/${material.id}`} className="view-detail-link">
+                  Ver todo
+                </Link>
               </div>
             </div>
           )
