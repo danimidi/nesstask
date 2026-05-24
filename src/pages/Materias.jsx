@@ -59,7 +59,7 @@ function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
     const isExpanded = expandedMaterial === material.id
 
     return (
-      <div key={material.id} className={`materia-card ${isExpanded ? 'expanded' : ''}`}>
+      <div key={material.id} className={`materia-card ${isExpanded ? 'expanded' : ''} ${openMenuId === material.id ? 'menu-open' : ''}`}>
         {/* Card Header - Clickable */}
         <button 
           className="materia-header-btn"

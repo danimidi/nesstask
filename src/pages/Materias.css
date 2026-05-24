@@ -87,6 +87,10 @@
   border-color: #7F5AF0;
 }
 
+.materia-card.menu-open {
+  overflow: visible;
+}
+
 /* Materia Header Button */
 .materia-header-btn {
   background: none;
