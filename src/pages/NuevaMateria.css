@@ -1,0 +1,123 @@
+/* Nueva Materia Page */
+.nueva-materia {
+  padding: 24px 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .nueva-materia {
+    padding: 32px;
+  }
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 16px;
+}
+
+.page-header h2 {
+  flex: 1;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+  color: #F0EDFF;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #F0EDFF;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+  color: #7F5AF0;
+}
+
+/* Form */
+.materia-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #F0EDFF;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px 16px;
+  background-color: #271E40;
+  border: 1px solid #3A2D5A;
+  border-radius: 8px;
+  color: #F0EDFF;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #7F5AF0;
+  box-shadow: 0 0 0 3px rgba(127, 90, 240, 0.1);
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-cancel,
+.btn-submit {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel {
+  flex: 1;
+  background-color: #271E40;
+  color: #F0EDFF;
+  border: 1px solid #3A2D5A;
+}
+
+.btn-cancel:hover {
+  background-color: #3A2D5A;
+}
+
+.btn-submit {
+  flex: 1;
+  background-color: #7F5AF0;
+  color: white;
+}
+
+.btn-submit:hover {
+  background-color: #A78BFA;
+}

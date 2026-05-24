@@ -1,0 +1,43 @@
+/* Bottom Navigation */
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  background-color: #12101E;
+  border-top: 1px solid #3A2D5A;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 70px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #8B7EC8;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  height: 100%;
+  padding: 0;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: #7F5AF0;
+}
+
+.nav-item.active {
+  border-top: 3px solid #7F5AF0;
+}
+
+@media (min-width: 1024px) {
+  .bottom-nav {
+    display: none;
+  }
+}

@@ -1,0 +1,65 @@
+/* Nueva Tarea Page */
+.nueva-tarea {
+  padding: 24px 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .nueva-tarea {
+    padding: 32px;
+  }
+}
+
+/* Form */
+.tarea-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.tarea-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarea-form .form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #F0EDFF;
+}
+
+.tarea-form input,
+.tarea-form select {
+  padding: 12px 16px;
+  background-color: #271E40;
+  border: 1px solid #3A2D5A;
+  border-radius: 8px;
+  color: #F0EDFF;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.tarea-form input::placeholder {
+  color: #8B7EC8;
+}
+
+.tarea-form input:focus,
+.tarea-form select:focus {
+  outline: none;
+  border-color: #7F5AF0;
+  box-shadow: 0 0 0 3px rgba(127, 90, 240, 0.1);
+}
+
+/* Select styling */
+.tarea-form select {
+  cursor: pointer;
+}
+
+.tarea-form select option {
+  background-color: #271E40;
+  color: #F0EDFF;
+}

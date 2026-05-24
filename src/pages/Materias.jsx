@@ -1,8 +1,117 @@
-function Materias() {
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { MoreVertical, ChevronDown } from 'lucide-react'
+import './Materias.css'
+
+function Materias({ materials, tasks }) {
+  const [expandedMaterial, setExpandedMaterial] = useState(null)
+
+  const toggleMaterial = (materialId) => {
+    setExpandedMaterial(expandedMaterial === materialId ? null : materialId)
+  }
+
+  const getTasksForMaterial = (materialName) => {
+    return tasks.filter(task => task.subjects.includes(materialName))
+  }
+
   return (
-    <main>
-      Materias
-    </main>
+    <div className="materias">
+      {/* Header */}
+      <div className="materias-header">
+        <h2>Tus Materias</h2>
+        <Link to="/nueva-materia" className="new-materia-btn">
+          + NUEVA MATERIA
+        </Link>
+      </div>
+
+      {/* Materials List */}
+      <div className="materias-list">
+        {materials && materials.map(material => {
+          const materialTasks = getTasksForMaterial(material.name)
+          const isExpanded = expandedMaterial === material.id
+
+          return (
+            <div key={material.id} className={`materia-card ${isExpanded ? 'expanded' : ''}`}>
+              {/* Card Header - Clickable */}
+              <button 
+                className="materia-header-btn"
+                onClick={() => toggleMaterial(material.id)}
+              >
+                <div className="materia-header">
+                  <h3>{material.name}</h3>
+                  <div className="materia-icons">
+                    <ChevronDown 
+                      size={20} 
+                      className={`chevron ${isExpanded ? 'expanded' : ''}`}
+                    />
+                    <button 
+                      className="materia-options"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <MoreVertical size={20} />
+                    </button>
+                  </div>
+                </div>
+              </button>
+
+              {/* Card Content */}
+              <div className="materia-content">
+                <div className="pending-badge">
+                  <span className="pending-count">{material.pending}</span>
+                  <span className="pending-text">pendientes</span>
+                </div>
+              </div>
+
+              {/* Expandable Tasks Section */}
+              {isExpanded && (
+                <div className="materia-expanded">
+                  <div className="materia-tasks-list">
+                    {materialTasks.length > 0 ? (
+                      <div className="tasks-container">
+                        <h4 className="tasks-title">Tareas de {material.name}</h4>
+                        {materialTasks.map(task => (
+                          <div key={task.id} className="task-item-expanded">
+                            <div className="task-checkbox">
+                              <input type="checkbox" id={`task-${task.id}`} />
+                              <label htmlFor={`task-${task.id}`}></label>
+                            </div>
+                            <div className="task-info">
+                              <p className="task-title">{task.title}</p>
+                              <div className="task-meta-expanded">
+                                <span className={`status-badge ${task.status}`}>
+                                  {task.status === 'completed' ? '✓ Completada' : 'Pendiente'}
+                                </span>
+                                <span className="task-date-expanded">{task.dueDate}</span>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="no-tasks">
+                        <p>No hay tareas en esta materia</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Footer */}
+              <div className="materia-footer">
+                <span className="task-status">{materialTasks.length} tareas</span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Archived Materials */}
+      <div className="archived-section">
+        <button className="archived-toggle">
+          Ver materiales archivados
+        </button>
+      </div>
+    </div>
   )
 }
 
