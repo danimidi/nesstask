@@ -21,8 +21,8 @@ function NuevaTarea({ setTasks, materials }) {
         dueDate: dueDate,
         status: 'pending'
       }
-      setTasks(prev => [...prev, newTask])
-      navigate('/')
+      setTasks(prev => [newTask, ...prev])
+      navigate(-1)
     }
   }
 

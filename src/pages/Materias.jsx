@@ -4,7 +4,7 @@ import { MoreVertical, ChevronDown, Plus, Archive, Trash2 } from 'lucide-react'
 import './Materias.css'
 
 function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
-  const [expandedMaterial, setExpandedMaterial] = useState(null)
+  const [expandedMaterials, setExpandedMaterials] = useState([])
   const [openMenuId, setOpenMenuId] = useState(null)
   const [showArchived, setShowArchived] = useState(false)
   const navigate = useNavigate()
@@ -21,7 +21,11 @@ function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
   }, [openMenuId])
 
   const toggleMaterial = (materialId) => {
-    setExpandedMaterial(expandedMaterial === materialId ? null : materialId)
+    setExpandedMaterials(prev =>
+      prev.includes(materialId)
+        ? prev.filter(id => id !== materialId)
+        : [...prev, materialId]
+    )
   }
 
   const getTasksForMaterial = (materialName) => {
@@ -56,7 +60,7 @@ function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
 
   const renderMaterialCard = (material) => {
     const materialTasks = getTasksForMaterial(material.name)
-    const isExpanded = expandedMaterial === material.id
+    const isExpanded = expandedMaterials.includes(material.id)
 
     return (
       <div key={material.id} className={`materia-card ${isExpanded ? 'expanded' : ''} ${openMenuId === material.id ? 'menu-open' : ''}`}>
@@ -112,7 +116,13 @@ function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
         )}
 
         {/* Card Content */}
-        <div className="materia-content">
+        <div 
+          className="materia-content"
+          role="button"
+          tabIndex={0}
+          onClick={() => toggleMaterial(material.id)}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') toggleMaterial(material.id) }}
+        >
           <div className="pending-badge">
             <span className="pending-count">{materialTasks.filter(t => t.status === 'pending').length}</span>
             <span className="pending-text">pendientes</span>
