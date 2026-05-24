@@ -29,20 +29,21 @@
 
 .new-materia-btn {
   padding: 10px 16px;
-  background-color: black;
-  color: white;
-  border: none;
+  background-color: #271E40;
+  color: #F0EDFF;
+  border: 1px solid #3A2D5A;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .new-materia-btn:hover {
-  background-color: #222;
+  background-color: #3A2D5A;
+  border-color: #7F5AF0;
 }
 
 /* Materials List */
@@ -56,12 +57,6 @@
 @media (min-width: 768px) {
   .materias-list {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .materias-list {
-    grid-template-columns: repeat(1, 1fr);
   }
 }
 
@@ -158,6 +153,7 @@
   padding: 0 16px;
   display: flex;
   align-items: flex-end;
+  justify-content: center;
   margin-bottom: 12px;
 }
 
