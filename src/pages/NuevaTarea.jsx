@@ -58,7 +58,7 @@ function NuevaTarea({ setTasks, materials }) {
             required
           >
             <option value="">Selecciona una materia</option>
-            {materials && materials.map(mat => (
+            {materials && materials.filter(m => !m.archived).map(mat => (
               <option key={mat.id} value={mat.name}>
                 {mat.name}
               </option>

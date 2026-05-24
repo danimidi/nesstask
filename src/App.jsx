@@ -47,7 +47,7 @@ function App() {
     <Layout userSettings={userSettings} materials={materials}>
       <Routes>
         <Route path="/" element={<Home tasks={tasks} userSettings={userSettings} onToggleTask={toggleTaskStatus} />} />
-        <Route path="/materias" element={<Materias materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} />} />
+        <Route path="/materias" element={<Materias materials={materials} setMaterials={setMaterials} tasks={tasks} setTasks={setTasks} onToggleTask={toggleTaskStatus} />} />
         <Route path="/materia/:id" element={<MateriaDetail materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} />} />
         <Route path="/nueva-materia" element={<NuevaMateria setMaterials={setMaterials} />} />
         <Route path="/nueva-tarea" element={<NuevaTarea setTasks={setTasks} materials={materials} />} />

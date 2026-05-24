@@ -25,7 +25,7 @@ function Sidebar({ materials, userSettings }) {
             Mis Materias
           </Link>
           <div className="materials-list">
-            {materials && materials.map(mat => (
+            {materials && materials.filter(m => !m.archived).map(mat => (
               <Link 
                 key={mat.id} 
                 to={`/materia/${mat.id}`}
