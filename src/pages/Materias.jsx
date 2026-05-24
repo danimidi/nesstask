@@ -89,7 +89,7 @@ function Materias({ materials, tasks, onToggleTask }) {
                                 <span className={`status-badge ${task.status}`}>
                                   {task.status === 'completed' ? '✓ Completada' : 'Pendiente'}
                                 </span>
-                                <span className="task-date-expanded">{task.dueDate}</span>
+                                <span className={`task-date-expanded ${task.dueDate === 'Hoy' ? 'urgent' : task.dueDate === 'Mañana' ? 'warning' : ''}`}>{task.dueDate}</span>
                               </div>
                             </div>
                           </div>
@@ -119,7 +119,7 @@ function Materias({ materials, tasks, onToggleTask }) {
       {/* Archived Materials */}
       <div className="archived-section">
         <button className="archived-toggle">
-          Ver materiales archivados
+          Ver materias archivadas
         </button>
       </div>
     </div>

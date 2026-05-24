@@ -30,11 +30,11 @@ function Home({ tasks, userSettings, onToggleTask }) {
           <p>Tareas pendientes</p>
         </div>
         <div className="summary-row">
-          <div className="summary-card small">
+          <div className="summary-card small urgent">
             <h3>{urgentTasks.length}</h3>
             <p>Vencen pronto</p>
           </div>
-          <div className="summary-card small">
+          <div className="summary-card small success">
             <h3>{completedTasks.length}</h3>
             <p>Completadas</p>
           </div>
@@ -55,7 +55,7 @@ function Home({ tasks, userSettings, onToggleTask }) {
       {/* Urgent Tasks Section */}
       {urgentTasks.length > 0 && (
         <div className="tasks-section">
-          <div className="section-header">
+          <div className="section-header urgent">
             <h3>VENCEN PRONTO</h3>
             <Link to="/materias">Ver todas</Link>
           </div>
@@ -82,7 +82,9 @@ function Home({ tasks, userSettings, onToggleTask }) {
                       ))}
                     </div>
                     {task.dueDate && (
-                      <span className="task-date">{task.dueDate}</span>
+                      <span className={`task-date ${task.dueDate === 'Hoy' ? 'urgent' : task.dueDate === 'Mañana' ? 'warning' : ''}`}>
+                        {task.dueDate === 'Hoy' ? `⚠ ${task.dueDate}` : task.dueDate === 'Mañana' ? `◷ ${task.dueDate}` : task.dueDate}
+                      </span>
                     )}
                   </div>
                 </div>
@@ -121,7 +123,9 @@ function Home({ tasks, userSettings, onToggleTask }) {
                       ))}
                     </div>
                     {task.dueDate && (
-                      <span className="task-date">{task.dueDate}</span>
+                      <span className={`task-date ${task.dueDate === 'Hoy' ? 'urgent' : task.dueDate === 'Mañana' ? 'warning' : ''}`}>
+                        {task.dueDate === 'Hoy' ? `⚠ ${task.dueDate}` : task.dueDate === 'Mañana' ? `◷ ${task.dueDate}` : task.dueDate}
+                      </span>
                     )}
                   </div>
                 </div>

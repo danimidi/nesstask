@@ -218,6 +218,24 @@
   color: #8B7EC8;
 }
 
+.task-date-detail.urgent,
+.task-date-detail.warning {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.task-date-detail.urgent {
+  background-color: #FF704322;
+  color: #FF7043;
+}
+
+.task-date-detail.warning {
+  background-color: #FACC1520;
+  color: #FACC15;
+}
+
 /* Empty State */
 .detail-empty {
   padding: 48px 24px;

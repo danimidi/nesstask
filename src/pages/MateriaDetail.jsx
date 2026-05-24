@@ -83,7 +83,7 @@ function MateriaDetail({ materials, tasks, onToggleTask }) {
                     <span className={`status-badge-detail ${task.status}`}>
                       {task.status === 'completed' ? '✓ Completada' : 'Pendiente'}
                     </span>
-                    <span className="task-date-detail">{task.dueDate}</span>
+                    <span className={`task-date-detail ${task.dueDate === 'Hoy' ? 'urgent' : task.dueDate === 'Mañana' ? 'warning' : ''}`}>{task.dueDate}</span>
                   </div>
                 </div>
               </div>

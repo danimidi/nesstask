@@ -86,6 +86,14 @@
   color: #7F5AF0;
 }
 
+.summary-card.urgent h3 {
+  color: #FF7043;
+}
+
+.summary-card.success h3 {
+  color: #2CB67D;
+}
+
 .summary-card.small h3 {
   font-size: 24px;
 }
@@ -136,6 +144,10 @@
   margin-bottom: 16px;
   padding: 0 0 12px 0;
   border-bottom: 1px solid #3A2D5A;
+}
+
+.section-header.urgent h3 {
+  color: #FF7043;
 }
 
 .section-header h3 {
@@ -256,4 +268,22 @@
 .task-date {
   font-size: 12px;
   color: #8B7EC8;
+}
+
+.task-date.urgent,
+.task-date.warning {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.task-date.urgent {
+  background-color: #FF704322;
+  color: #FF7043;
+}
+
+.task-date.warning {
+  background-color: #FACC1520;
+  color: #FACC15;
 }

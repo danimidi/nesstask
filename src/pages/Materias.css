@@ -325,6 +325,23 @@
   color: #8B7EC8;
 }
 
+.task-date-expanded.urgent,
+.task-date-expanded.warning {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.task-date-expanded.urgent {
+  background-color: #FF704322;
+  color: #FF7043;
+}
+
+.task-date-expanded.warning {
+  background-color: #FACC1520;
+  color: #FACC15;
+}
+
 /* No Tasks */
 .no-tasks {
   padding: 24px;
