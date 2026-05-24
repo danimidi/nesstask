@@ -7,7 +7,7 @@ function Sidebar({ materials }) {
     <aside className="sidebar">
       {/* Logo */}
       <div className="sidebar-logo">
-        <h1>NESS<span>TASK</span></h1>
+        <h1><span>NESS</span>TASK</h1>
       </div>
 
       {/* Navigation Menu */}
