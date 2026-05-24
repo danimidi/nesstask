@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { formatDueDate, getDateClass, getDatePrefix, isUrgent } from '../utils/dateHelpers'
 import './Home.css'
 
 function Home({ tasks, userSettings, onToggleTask }) {
@@ -7,8 +8,8 @@ function Home({ tasks, userSettings, onToggleTask }) {
   const totalTasks = tasks.length
   const progress = totalTasks > 0 ? Math.round((completedTasks.length / totalTasks) * 100) : 0
 
-  const urgentTasks = pendingTasks.filter(t => t.dueDate === 'Hoy')
-  const soonTasks = pendingTasks.filter(t => t.dueDate !== 'Hoy')
+  const urgentTasks = pendingTasks.filter(t => isUrgent(t.dueDate))
+  const soonTasks = pendingTasks.filter(t => !isUrgent(t.dueDate))
 
   return (
     <div className="home">
@@ -81,11 +82,9 @@ function Home({ tasks, userSettings, onToggleTask }) {
                         </span>
                       ))}
                     </div>
-                    {task.dueDate && (
-                      <span className={`task-date ${task.dueDate === 'Hoy' ? 'urgent' : task.dueDate === 'Mañana' ? 'warning' : ''}`}>
-                        {task.dueDate === 'Hoy' ? `⚠ ${task.dueDate}` : task.dueDate === 'Mañana' ? `◷ ${task.dueDate}` : task.dueDate}
-                      </span>
-                    )}
+                    <span className={`task-date ${getDateClass(task.dueDate)}`}>
+                      {getDatePrefix(task.dueDate)}{formatDueDate(task.dueDate)}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -122,11 +121,9 @@ function Home({ tasks, userSettings, onToggleTask }) {
                         </span>
                       ))}
                     </div>
-                    {task.dueDate && (
-                      <span className={`task-date ${task.dueDate === 'Hoy' ? 'urgent' : task.dueDate === 'Mañana' ? 'warning' : ''}`}>
-                        {task.dueDate === 'Hoy' ? `⚠ ${task.dueDate}` : task.dueDate === 'Mañana' ? `◷ ${task.dueDate}` : task.dueDate}
-                      </span>
-                    )}
+                    <span className={`task-date ${getDateClass(task.dueDate)}`}>
+                      {getDatePrefix(task.dueDate)}{formatDueDate(task.dueDate)}
+                    </span>
                   </div>
                 </div>
               </div>

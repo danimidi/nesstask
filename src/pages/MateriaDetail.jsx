@@ -1,5 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { ArrowLeft, Plus } from 'lucide-react'
+import { formatDueDate, getDateClass } from '../utils/dateHelpers'
 import './MateriaDetail.css'
 
 function MateriaDetail({ materials, tasks, onToggleTask }) {
@@ -83,7 +84,9 @@ function MateriaDetail({ materials, tasks, onToggleTask }) {
                     <span className={`status-badge-detail ${task.status}`}>
                       {task.status === 'completed' ? '✓ Completada' : 'Pendiente'}
                     </span>
-                    <span className={`task-date-detail ${task.dueDate === 'Hoy' ? 'urgent' : task.dueDate === 'Mañana' ? 'warning' : ''}`}>{task.dueDate}</span>
+                    {task.status !== 'completed' && (
+                      <span className={`task-date-detail ${getDateClass(task.dueDate)}`}>{formatDueDate(task.dueDate)}</span>
+                    )}
                   </div>
                 </div>
               </div>

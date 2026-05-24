@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { MoreVertical, ChevronDown, Plus, Archive, Trash2 } from 'lucide-react'
+import { formatDueDate, getDateClass } from '../utils/dateHelpers'
 import './Materias.css'
 
 function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
@@ -153,7 +154,9 @@ function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
                           <span className={`status-badge ${task.status}`}>
                             {task.status === 'completed' ? '✓ Completada' : 'Pendiente'}
                           </span>
-                          <span className={`task-date-expanded ${task.dueDate === 'Hoy' ? 'urgent' : task.dueDate === 'Mañana' ? 'warning' : ''}`}>{task.dueDate}</span>
+                          {task.status !== 'completed' && (
+  <span className={`task-date-expanded ${getDateClass(task.dueDate)}`}>{formatDueDate(task.dueDate)}</span>
+)}
                         </div>
                       </div>
                     </div>

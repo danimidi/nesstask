@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
+import { todayStr } from '../utils/dateHelpers'
 import './NuevaTarea.css'
 
 function NuevaTarea({ setTasks, materials }) {
@@ -9,7 +10,7 @@ function NuevaTarea({ setTasks, materials }) {
   const preselectedMaterial = location.state?.selectedMaterial || ''
   const [title, setTitle] = useState('')
   const [selectedMaterial, setSelectedMaterial] = useState(preselectedMaterial)
-  const [dueDate, setDueDate] = useState('Hoy')
+  const [dueDate, setDueDate] = useState(todayStr())
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -68,16 +69,13 @@ function NuevaTarea({ setTasks, materials }) {
 
         <div className="form-group">
           <label htmlFor="dueDate">Fecha de vencimiento</label>
-          <select
+          <input
+            type="date"
             id="dueDate"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-          >
-            <option value="Hoy">Hoy</option>
-            <option value="Mañana">Mañana</option>
-            <option value="En 2 días">En 2 días</option>
-            <option value="En 1 semana">En 1 semana</option>
-          </select>
+            required
+          />
         </div>
 
         <div className="form-actions">

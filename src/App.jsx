@@ -18,12 +18,21 @@ function App() {
     career: 'Ingeniería en Ciencia de Datos'
   })
 
-  const [tasks, setTasks] = useState([
-    { id: 1, title: 'Parcial 2 — ejercicios cap. 4', subjects: ['Cálculo'], dueDate: 'Hoy', status: 'pending' },
-    { id: 2, title: 'Ensayo comparativo', subjects: ['Inglés'], dueDate: 'Mañana', status: 'pending' },
-    { id: 3, title: 'Laboratorio', subjects: ['Física'], dueDate: 'En 2 días', status: 'pending' },
-    { id: 4, title: 'Proyecto final', subjects: ['Diseño web'], dueDate: 'Completada', status: 'completed' }
-  ])
+  const [tasks, setTasks] = useState(() => {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const d = (offset) => {
+      const date = new Date(today)
+      date.setDate(date.getDate() + offset)
+      return date.toISOString().split('T')[0]
+    }
+    return [
+      { id: 1, title: 'Parcial 2 — ejercicios cap. 4', subjects: ['Cálculo'], dueDate: d(0), status: 'pending' },
+      { id: 2, title: 'Ensayo comparativo', subjects: ['Inglés'], dueDate: d(1), status: 'pending' },
+      { id: 3, title: 'Laboratorio', subjects: ['Física'], dueDate: d(2), status: 'pending' },
+      { id: 4, title: 'Proyecto final', subjects: ['Diseño web'], dueDate: d(-5), status: 'completed' }
+    ]
+  })
 
   const [materials, setMaterials] = useState([
     { id: 1, name: 'Cálculo', color: '#7F5AF0' },
