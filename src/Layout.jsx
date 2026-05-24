@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, BookOpen, User, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import Sidebar from './Sidebar'
 import BottomNav from './BottomNav'
 import './Layout.css'
 
-function Layout({ children, userSettings, tasks, materials }) {
+function Layout({ children, userSettings, materials }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const location = useLocation()
 
@@ -15,7 +15,7 @@ function Layout({ children, userSettings, tasks, materials }) {
     <div className="layout">
       {/* Desktop Sidebar */}
       <div className="desktop-sidebar">
-        <Sidebar materials={materials} />
+        <Sidebar materials={materials} userSettings={userSettings} />
       </div>
 
       {/* Overlay for mobile sidebar */}
@@ -28,7 +28,7 @@ function Layout({ children, userSettings, tasks, materials }) {
         <button className="close-btn" onClick={toggleSidebar}>
           <X size={24} />
         </button>
-        <Sidebar materials={materials} />
+        <Sidebar materials={materials} userSettings={userSettings} />
       </div>
 
       {/* Main Content */}

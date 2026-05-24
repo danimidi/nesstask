@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import './Sidebar.css'
 
-function Sidebar({ materials }) {
+function Sidebar({ materials, userSettings }) {
   return (
     <aside className="sidebar">
       {/* Logo */}
@@ -44,10 +44,10 @@ function Sidebar({ materials }) {
 
       {/* User Profile Section */}
       <div className="sidebar-user">
-        <div className="user-avatar">CD</div>
+        <div className="user-avatar">{userSettings?.userCode || 'CD'}</div>
         <div className="user-info">
-          <p className="user-name">Camila Diaz</p>
-          <p className="user-university">IBERO</p>
+          <p className="user-name">{userSettings?.name || 'Camila Diaz'}</p>
+          <p className="user-university">{userSettings?.university || 'IBERO'}</p>
         </div>
       </div>
     </aside>

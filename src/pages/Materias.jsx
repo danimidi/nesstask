@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { MoreVertical, ChevronDown } from 'lucide-react'
 import './Materias.css'
 
-function Materias({ materials, tasks }) {
+function Materias({ materials, tasks, onToggleTask }) {
   const [expandedMaterial, setExpandedMaterial] = useState(null)
 
   const toggleMaterial = (materialId) => {
@@ -44,12 +44,15 @@ function Materias({ materials, tasks }) {
                       size={20} 
                       className={`chevron ${isExpanded ? 'expanded' : ''}`}
                     />
-                    <button 
+                    <div 
                       className="materia-options"
+                      role="button"
+                      tabIndex={0}
                       onClick={(e) => e.stopPropagation()}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation() }}
                     >
                       <MoreVertical size={20} />
-                    </button>
+                    </div>
                   </div>
                 </div>
               </button>
@@ -72,8 +75,13 @@ function Materias({ materials, tasks }) {
                         {materialTasks.map(task => (
                           <div key={task.id} className="task-item-expanded">
                             <div className="task-checkbox">
-                              <input type="checkbox" id={`task-${task.id}`} />
-                              <label htmlFor={`task-${task.id}`}></label>
+                              <input
+                                type="checkbox"
+                                id={`mat-task-${task.id}`}
+                                checked={task.status === 'completed'}
+                                onChange={() => onToggleTask(task.id)}
+                              />
+                              <label htmlFor={`mat-task-${task.id}`}></label>
                             </div>
                             <div className="task-info">
                               <p className="task-title">{task.title}</p>

@@ -1,12 +1,11 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CheckCircle, Clock, AlertCircle } from 'lucide-react'
 import './Home.css'
 
-function Home({ tasks, materials, userSettings }) {
+function Home({ tasks, userSettings, onToggleTask }) {
   const pendingTasks = tasks.filter(t => t.status === 'pending')
   const completedTasks = tasks.filter(t => t.status === 'completed')
-  const progress = Math.round((completedTasks.length / tasks.length) * 100)
+  const totalTasks = tasks.length
+  const progress = totalTasks > 0 ? Math.round((completedTasks.length / totalTasks) * 100) : 0
 
   const urgentTasks = pendingTasks.filter(t => t.dueDate === 'Hoy')
   const soonTasks = pendingTasks.filter(t => t.dueDate !== 'Hoy')
@@ -27,7 +26,7 @@ function Home({ tasks, materials, userSettings }) {
       {/* Task Summary Cards */}
       <div className="summary-section">
         <div className="summary-card">
-          <h3>{pendingTasks.length + completedTasks.length}</h3>
+          <h3>{pendingTasks.length}</h3>
           <p>Tareas pendientes</p>
         </div>
         <div className="summary-row">
@@ -64,8 +63,13 @@ function Home({ tasks, materials, userSettings }) {
             {urgentTasks.map(task => (
               <div key={task.id} className="task-item">
                 <div className="task-radio">
-                  <input type="checkbox" id={`task-${task.id}`} />
-                  <label htmlFor={`task-${task.id}`}></label>
+                  <input
+                    type="checkbox"
+                    id={`home-task-${task.id}`}
+                    checked={task.status === 'completed'}
+                    onChange={() => onToggleTask(task.id)}
+                  />
+                  <label htmlFor={`home-task-${task.id}`}></label>
                 </div>
                 <div className="task-content">
                   <h4>{task.title}</h4>
@@ -98,8 +102,13 @@ function Home({ tasks, materials, userSettings }) {
             {soonTasks.map(task => (
               <div key={task.id} className="task-item">
                 <div className="task-radio">
-                  <input type="checkbox" id={`task-${task.id}`} />
-                  <label htmlFor={`task-${task.id}`}></label>
+                  <input
+                    type="checkbox"
+                    id={`home-task-${task.id}`}
+                    checked={task.status === 'completed'}
+                    onChange={() => onToggleTask(task.id)}
+                  />
+                  <label htmlFor={`home-task-${task.id}`}></label>
                 </div>
                 <div className="task-content">
                   <h4>{task.title}</h4>

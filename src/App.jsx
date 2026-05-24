@@ -32,13 +32,35 @@ function App() {
     { id: 4, name: 'Diseño web', pending: 2, color: '#FF7043' }
   ])
 
+  const toggleTaskStatus = (taskId) => {
+    setTasks(prev => {
+      const taskToToggle = prev.find(t => t.id === taskId)
+      if (taskToToggle) {
+        const newStatus = taskToToggle.status === 'completed' ? 'pending' : 'completed'
+        const delta = newStatus === 'pending' ? 1 : -1
+        setMaterials(prevMaterials =>
+          prevMaterials.map(mat =>
+            taskToToggle.subjects.includes(mat.name)
+              ? { ...mat, pending: Math.max(0, mat.pending + delta) }
+              : mat
+          )
+        )
+      }
+      return prev.map(task =>
+        task.id === taskId
+          ? { ...task, status: task.status === 'completed' ? 'pending' : 'completed' }
+          : task
+      )
+    })
+  }
+
   return (
-    <Layout userSettings={userSettings} tasks={tasks} materials={materials}>
+    <Layout userSettings={userSettings} materials={materials}>
       <Routes>
-        <Route path="/" element={<Home tasks={tasks} materials={materials} userSettings={userSettings} />} />
-        <Route path="/materias" element={<Materias materials={materials} tasks={tasks} />} />
+        <Route path="/" element={<Home tasks={tasks} userSettings={userSettings} onToggleTask={toggleTaskStatus} />} />
+        <Route path="/materias" element={<Materias materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} />} />
         <Route path="/nueva-materia" element={<NuevaMateria setMaterials={setMaterials} />} />
-        <Route path="/nueva-tarea" element={<NuevaTarea setTasks={setTasks} materials={materials} />} />
+        <Route path="/nueva-tarea" element={<NuevaTarea setTasks={setTasks} materials={materials} setMaterials={setMaterials} />} />
         <Route path="/perfil" element={<Perfil userSettings={userSettings} setUserSettings={setUserSettings} />} />
       </Routes>
     </Layout>

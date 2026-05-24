@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import './NuevaTarea.css'
 
-function NuevaTarea({ setTasks, materials }) {
+function NuevaTarea({ setTasks, materials, setMaterials }) {
   const navigate = useNavigate()
   const [title, setTitle] = useState('')
   const [selectedMaterial, setSelectedMaterial] = useState('')
@@ -20,6 +20,13 @@ function NuevaTarea({ setTasks, materials }) {
         status: 'pending'
       }
       setTasks(prev => [...prev, newTask])
+      setMaterials(prev =>
+        prev.map(mat =>
+          mat.name === selectedMaterial
+            ? { ...mat, pending: mat.pending + 1 }
+            : mat
+        )
+      )
       navigate('/')
     }
   }
