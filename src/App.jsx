@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import './App.css'
 
@@ -9,16 +8,17 @@ import MateriaDetail from './pages/MateriaDetail'
 import NuevaMateria from './pages/NuevaMateria'
 import NuevaTarea from './pages/NuevaTarea'
 import Perfil from './pages/Perfil'
+import useLocalStorage from './utils/useLocalStorage'
 
 function App() {
-  const [userSettings, setUserSettings] = useState({
+  const [userSettings, setUserSettings] = useLocalStorage('nesstask_userSettings', {
     name: 'Camila',
     university: 'IBERO',
     email: 'camila.diaz@ibero.edu',
     career: 'Ingeniería en Ciencia de Datos'
   })
 
-  const [tasks, setTasks] = useState(() => {
+  const [tasks, setTasks] = useLocalStorage('nesstask_tasks', () => {
     const today = new Date()
     today.setHours(0, 0, 0, 0)
     const d = (offset) => {
@@ -34,7 +34,7 @@ function App() {
     ]
   })
 
-  const [materials, setMaterials] = useState([
+  const [materials, setMaterials] = useLocalStorage('nesstask_materials', [
     { id: 1, name: 'Cálculo', color: '#7F5AF0' },
     { id: 2, name: 'Inglés', color: '#2CB67D' },
     { id: 3, name: 'Física', color: '#FACC15' },
