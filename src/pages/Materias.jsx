@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { MoreVertical, ChevronDown, Plus, Archive, Trash2 } from 'lucide-react'
+import { MoreVertical, ChevronDown, Plus, Archive, Trash2, Edit2, FileText } from 'lucide-react'
 import { formatDueDate, getDateClass } from '../utils/dateHelpers'
 import './Materias.css'
 
-function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
+function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask, onDeleteTask }) {
   const [expandedMaterials, setExpandedMaterials] = useState([])
   const [openMenuId, setOpenMenuId] = useState(null)
   const [showArchived, setShowArchived] = useState(false)
@@ -155,9 +155,31 @@ function Materias({ materials, setMaterials, tasks, setTasks, onToggleTask }) {
                             {task.status === 'completed' ? '✓ Completada' : 'Pendiente'}
                           </span>
                           {task.status !== 'completed' && (
-  <span className={`task-date-expanded ${getDateClass(task.dueDate)}`}>{formatDueDate(task.dueDate)}</span>
-)}
+                            <span className={`task-date-expanded ${getDateClass(task.dueDate)}`}>{formatDueDate(task.dueDate)}</span>
+                          )}
                         </div>
+                        {task.notes && (
+                          <div className="task-notes-expanded">
+                            <FileText size={14} />
+                            <span>{task.notes}</span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="task-actions-materia">
+                        <button
+                          className="task-action-btn"
+                          onClick={() => navigate('/nueva-tarea', { state: { editTask: task } })}
+                          title="Editar tarea"
+                        >
+                          <Edit2 size={16} />
+                        </button>
+                        <button
+                          className="task-action-btn delete"
+                          onClick={() => onDeleteTask(task.id)}
+                          title="Eliminar tarea"
+                        >
+                          <Trash2 size={16} />
+                        </button>
                       </div>
                     </div>
                   ))}

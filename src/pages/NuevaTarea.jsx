@@ -4,25 +4,37 @@ import { ArrowLeft } from 'lucide-react'
 import { todayStr } from '../utils/dateHelpers'
 import './NuevaTarea.css'
 
-function NuevaTarea({ setTasks, materials }) {
+function NuevaTarea({ setTasks, updateTask, materials }) {
   const navigate = useNavigate()
   const location = useLocation()
+  const editTask = location.state?.editTask
   const preselectedMaterial = location.state?.selectedMaterial || ''
-  const [title, setTitle] = useState('')
-  const [selectedMaterial, setSelectedMaterial] = useState(preselectedMaterial)
-  const [dueDate, setDueDate] = useState(todayStr())
+  const [title, setTitle] = useState(editTask?.title || '')
+  const [selectedMaterial, setSelectedMaterial] = useState(editTask?.subjects?.[0] || preselectedMaterial)
+  const [dueDate, setDueDate] = useState(editTask?.dueDate || todayStr())
+  const [notes, setNotes] = useState(editTask?.notes || '')
 
   const handleSubmit = (e) => {
     e.preventDefault()
     if (title.trim() && selectedMaterial) {
-      const newTask = {
-        id: Date.now(),
-        title: title,
-        subjects: [selectedMaterial],
-        dueDate: dueDate,
-        status: 'pending'
+      if (editTask) {
+        updateTask(editTask.id, {
+          title: title.trim(),
+          subjects: [selectedMaterial],
+          dueDate,
+          notes: notes.trim()
+        })
+      } else {
+        const newTask = {
+          id: Date.now(),
+          title: title.trim(),
+          subjects: [selectedMaterial],
+          dueDate,
+          status: 'pending',
+          notes: notes.trim()
+        }
+        setTasks(prev => [newTask, ...prev])
       }
-      setTasks(prev => [newTask, ...prev])
       navigate(-1)
     }
   }
@@ -33,7 +45,7 @@ function NuevaTarea({ setTasks, materials }) {
         <button className="back-btn" onClick={() => navigate(-1)}>
           <ArrowLeft size={24} />
         </button>
-        <h2>Nueva Tarea</h2>
+        <h2>{editTask ? 'Editar Tarea' : 'Nueva Tarea'}</h2>
         <div style={{ width: 24 }}></div>
       </div>
 
@@ -75,6 +87,17 @@ function NuevaTarea({ setTasks, materials }) {
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
             required
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="notes">Notas (opcional)</label>
+          <textarea
+            id="notes"
+            placeholder="Detalles adicionales..."
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            rows={3}
           />
         </div>
 

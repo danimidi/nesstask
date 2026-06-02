@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { Edit2, Trash2, FileText } from 'lucide-react'
 import { formatDueDate, getDateClass, getDatePrefix, isUrgent, todayStr } from '../utils/dateHelpers'
 import './Home.css'
 
-function Home({ tasks, userSettings, onToggleTask }) {
+function Home({ tasks, userSettings, onToggleTask, onDeleteTask }) {
+  const navigate = useNavigate()
   const pendingTasks = tasks.filter(t => t.status === 'pending')
   const completedTasks = tasks.filter(t => t.status === 'completed')
   const totalTasks = tasks.length
@@ -68,83 +70,70 @@ function Home({ tasks, userSettings, onToggleTask }) {
         </div>
       </div>
 
-      {/* Urgent Tasks Section */}
-      {prontoTasks.length > 0 && (
-        <div className="tasks-section">
-          <div className="section-header urgent">
-            <h3>VENCEN PRONTO</h3>
-            <Link to="/materias">Ver todas</Link>
-          </div>
-          <div className="tasks-list">
-            {prontoTasks.map(task => (
-              <div key={task.id} className="task-item">
-                <div className="task-radio">
-                  <input
-                    type="checkbox"
-                    id={`home-task-${task.id}`}
-                    checked={task.status === 'completed'}
-                    onChange={() => onToggleTask(task.id)}
-                  />
-                  <label htmlFor={`home-task-${task.id}`}></label>
-                </div>
-                <div className="task-content">
-                  <h4>{task.title}</h4>
-                  <div className="task-meta">
-                    <div className="task-subjects">
-                      {task.subjects.map((subject, idx) => (
-                        <span key={idx} className="subject-badge">
-                          {subject}
-                        </span>
-                      ))}
+      {[ 
+        { label: 'VENCEN PRONTO', tasks: prontoTasks, urgent: true },
+        { label: 'PRÓXIMOS', tasks: laterTasks, urgent: false }
+      ].map(section =>
+        section.tasks.length > 0 && (
+          <div key={section.label} className="tasks-section">
+            <div className={`section-header ${section.urgent ? 'urgent' : ''}`}>
+              <h3>{section.label}</h3>
+              {section.urgent && <Link to="/materias">Ver todas</Link>}
+            </div>
+            <div className="tasks-list">
+              {section.tasks.map(task => (
+                <div key={task.id} className="task-item">
+                  <div className="task-radio">
+                    <input
+                      type="checkbox"
+                      id={`home-task-${task.id}`}
+                      checked={task.status === 'completed'}
+                      onChange={() => onToggleTask(task.id)}
+                    />
+                    <label htmlFor={`home-task-${task.id}`}></label>
+                  </div>
+                  <div className="task-content">
+                    <h4>{task.title}</h4>
+                    <div className="task-meta">
+                      <div className="task-subjects">
+                        {task.subjects.map((subject, idx) => (
+                          <span key={idx} className="subject-badge">
+                            {subject}
+                          </span>
+                        ))}
+                      </div>
+                      <span className={`task-date ${getDateClass(task.dueDate)}`}>
+                        {getDatePrefix(task.dueDate)}{formatDueDate(task.dueDate)}
+                      </span>
                     </div>
-                    <span className={`task-date ${getDateClass(task.dueDate)}`}>
-                      {getDatePrefix(task.dueDate)}{formatDueDate(task.dueDate)}
-                    </span>
+                    {task.notes && (
+                      <div className="task-notes">
+                        <FileText size={14} />
+                        <span>{task.notes}</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="task-actions">
+                    <button
+                      className="task-action-btn"
+                      onClick={() => navigate('/nueva-tarea', { state: { editTask: task } })}
+                      title="Editar tarea"
+                    >
+                      <Edit2 size={16} />
+                    </button>
+                    <button
+                      className="task-action-btn delete"
+                      onClick={() => onDeleteTask(task.id)}
+                      title="Eliminar tarea"
+                    >
+                      <Trash2 size={16} />
+                    </button>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      )}
-
-      {/* Soon Tasks Section */}
-      {laterTasks.length > 0 && (
-        <div className="tasks-section">
-          <div className="section-header">
-            <h3>PRÓXIMOS</h3>
-          </div>
-          <div className="tasks-list">
-            {laterTasks.map(task => (
-              <div key={task.id} className="task-item">
-                <div className="task-radio">
-                  <input
-                    type="checkbox"
-                    id={`home-task-${task.id}`}
-                    checked={task.status === 'completed'}
-                    onChange={() => onToggleTask(task.id)}
-                  />
-                  <label htmlFor={`home-task-${task.id}`}></label>
-                </div>
-                <div className="task-content">
-                  <h4>{task.title}</h4>
-                  <div className="task-meta">
-                    <div className="task-subjects">
-                      {task.subjects.map((subject, idx) => (
-                        <span key={idx} className="subject-badge">
-                          {subject}
-                        </span>
-                      ))}
-                    </div>
-                    <span className={`task-date ${getDateClass(task.dueDate)}`}>
-                      {getDatePrefix(task.dueDate)}{formatDueDate(task.dueDate)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        )
       )}
     </div>
   )

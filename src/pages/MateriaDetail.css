@@ -265,3 +265,50 @@
 .create-task-link:hover {
   color: #A78BFA;
 }
+
+/* Task Actions Detail */
+.task-actions-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.task-action-btn {
+  background: none;
+  border: none;
+  color: #8B7EC8;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.task-action-btn:hover {
+  color: #F0EDFF;
+  background-color: rgba(127, 90, 240, 0.15);
+}
+
+.task-action-btn.delete:hover {
+  color: #FF7043;
+  background-color: rgba(255, 112, 67, 0.15);
+}
+
+/* Task Notes Detail */
+.task-notes-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #8B7EC8;
+  line-height: 1.4;
+}
+
+.task-notes-detail svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}

@@ -27,10 +27,10 @@ function App() {
       return date.toISOString().split('T')[0]
     }
     return [
-      { id: 1, title: 'Parcial 2 — ejercicios cap. 4', subjects: ['Cálculo'], dueDate: d(0), status: 'pending' },
-      { id: 2, title: 'Ensayo comparativo', subjects: ['Inglés'], dueDate: d(1), status: 'pending' },
-      { id: 3, title: 'Laboratorio', subjects: ['Física'], dueDate: d(2), status: 'pending' },
-      { id: 4, title: 'Proyecto final', subjects: ['Diseño web'], dueDate: d(-5), status: 'completed' }
+      { id: 1, title: 'Parcial 2 — ejercicios cap. 4', subjects: ['Cálculo'], dueDate: d(0), status: 'pending', notes: '' },
+      { id: 2, title: 'Ensayo comparativo', subjects: ['Inglés'], dueDate: d(1), status: 'pending', notes: '' },
+      { id: 3, title: 'Laboratorio', subjects: ['Física'], dueDate: d(2), status: 'pending', notes: '' },
+      { id: 4, title: 'Proyecto final', subjects: ['Diseño web'], dueDate: d(-5), status: 'completed', notes: '' }
     ]
   })
 
@@ -51,14 +51,26 @@ function App() {
     )
   }
 
+  const deleteTask = (taskId) => {
+    setTasks(prev => prev.filter(task => task.id !== taskId))
+  }
+
+  const updateTask = (taskId, updatedFields) => {
+    setTasks(prev =>
+      prev.map(task =>
+        task.id === taskId ? { ...task, ...updatedFields } : task
+      )
+    )
+  }
+
   return (
     <Layout userSettings={userSettings} materials={materials}>
       <Routes>
-        <Route path="/" element={<Home tasks={tasks} userSettings={userSettings} onToggleTask={toggleTaskStatus} />} />
-        <Route path="/materias" element={<Materias materials={materials} setMaterials={setMaterials} tasks={tasks} setTasks={setTasks} onToggleTask={toggleTaskStatus} />} />
-        <Route path="/materia/:id" element={<MateriaDetail materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} />} />
+        <Route path="/" element={<Home tasks={tasks} userSettings={userSettings} onToggleTask={toggleTaskStatus} onDeleteTask={deleteTask} />} />
+        <Route path="/materias" element={<Materias materials={materials} setMaterials={setMaterials} tasks={tasks} setTasks={setTasks} onToggleTask={toggleTaskStatus} onDeleteTask={deleteTask} />} />
+        <Route path="/materia/:id" element={<MateriaDetail materials={materials} tasks={tasks} onToggleTask={toggleTaskStatus} onDeleteTask={deleteTask} />} />
         <Route path="/nueva-materia" element={<NuevaMateria setMaterials={setMaterials} />} />
-        <Route path="/nueva-tarea" element={<NuevaTarea setTasks={setTasks} materials={materials} />} />
+        <Route path="/nueva-tarea" element={<NuevaTarea setTasks={setTasks} updateTask={updateTask} materials={materials} />} />
         <Route path="/perfil" element={<Perfil userSettings={userSettings} setUserSettings={setUserSettings} />} />
       </Routes>
     </Layout>

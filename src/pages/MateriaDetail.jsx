@@ -1,9 +1,9 @@
 import { useParams, useNavigate, Link } from 'react-router-dom'
-import { ArrowLeft, Plus } from 'lucide-react'
+import { ArrowLeft, Plus, Edit2, Trash2, FileText } from 'lucide-react'
 import { formatDueDate, getDateClass } from '../utils/dateHelpers'
 import './MateriaDetail.css'
 
-function MateriaDetail({ materials, tasks, onToggleTask }) {
+function MateriaDetail({ materials, tasks, onToggleTask, onDeleteTask }) {
   const { id } = useParams()
   const navigate = useNavigate()
 
@@ -88,6 +88,28 @@ function MateriaDetail({ materials, tasks, onToggleTask }) {
                       <span className={`task-date-detail ${getDateClass(task.dueDate)}`}>{formatDueDate(task.dueDate)}</span>
                     )}
                   </div>
+                  {task.notes && (
+                    <div className="task-notes-detail">
+                      <FileText size={14} />
+                      <span>{task.notes}</span>
+                    </div>
+                  )}
+                </div>
+                <div className="task-actions-detail">
+                  <button
+                    className="task-action-btn"
+                    onClick={() => navigate('/nueva-tarea', { state: { editTask: task } })}
+                    title="Editar tarea"
+                  >
+                    <Edit2 size={16} />
+                  </button>
+                  <button
+                    className="task-action-btn delete"
+                    onClick={() => onDeleteTask(task.id)}
+                    title="Eliminar tarea"
+                  >
+                    <Trash2 size={16} />
+                  </button>
                 </div>
               </div>
             ))}
