@@ -15,7 +15,8 @@ function App() {
     name: 'Camila',
     university: 'IBERO',
     email: 'camila.diaz@ibero.edu',
-    career: 'Ingeniería en Ciencia de Datos'
+    career: 'Ingeniería en Ciencia de Datos',
+    avatar: ''
   })
 
   const [tasks, setTasks] = useLocalStorage('nesstask_tasks', () => {

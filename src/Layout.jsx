@@ -38,7 +38,11 @@ function Layout({ children, userSettings, materials }) {
           </div>
           <div className="header-user">
             <Link to="/perfil" className="user-avatar">
-              {userSettings.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
+              {userSettings.avatar ? (
+                <img src={userSettings.avatar} alt="Avatar" className="user-avatar-img" />
+              ) : (
+                userSettings.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
+              )}
             </Link>
           </div>
         </div>

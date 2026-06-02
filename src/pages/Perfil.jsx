@@ -1,16 +1,33 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Edit2 } from 'lucide-react'
+import { ArrowLeft, Edit2, Upload, Trash2 } from 'lucide-react'
 import './Perfil.css'
 
 function Perfil({ userSettings, setUserSettings }) {
   const navigate = useNavigate()
+  const fileInputRef = useRef(null)
   const [isEditing, setIsEditing] = useState(false)
   const [formData, setFormData] = useState(userSettings)
 
   const handleInputChange = (e) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
+  }
+
+  const handleAvatarUpload = (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      const dataUrl = event.target.result
+      setFormData(prev => ({ ...prev, avatar: dataUrl }))
+    }
+    reader.readAsDataURL(file)
+  }
+
+  const handleRemoveAvatar = () => {
+    setFormData(prev => ({ ...prev, avatar: '' }))
+    if (fileInputRef.current) fileInputRef.current.value = ''
   }
 
   const handleSubmit = (e) => {
@@ -36,7 +53,33 @@ function Perfil({ userSettings, setUserSettings }) {
 
       <div className="perfil-content">
         <div className="profile-avatar-section">
-          <div className="profile-avatar">{userSettings.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}</div>
+          {(isEditing ? formData.avatar : userSettings.avatar) ? (
+            <img src={isEditing ? formData.avatar : userSettings.avatar} alt="Avatar" className="profile-avatar-img" />
+          ) : (
+            <div className="profile-avatar">{(isEditing ? formData.name : userSettings.name).split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}</div>
+          )}
+          {isEditing && (
+            <div className="avatar-actions">
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarUpload}
+                className="avatar-input"
+                id="avatar-upload"
+              />
+              <label htmlFor="avatar-upload" className="avatar-upload-btn">
+                <Upload size={16} />
+                {formData.avatar ? 'Cambiar foto' : 'Subir foto'}
+              </label>
+              {formData.avatar && (
+                <button type="button" className="avatar-remove-btn" onClick={handleRemoveAvatar}>
+                  <Trash2 size={16} />
+                  Eliminar foto
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {isEditing ? (
